@@ -281,7 +281,7 @@
       });
 
       // ใช้งานผ่าน Fetch API เพื่อคุยข้ามไปยัง Google
-      fetch(`${GAS_API_URL}?action=getStudents&sheetName=${encodeURIComponent(currentSheet)}&sectionIndex=${sectionIndex}`)
+     fetch(`${GAS_API_URL}?action=getStudents&sheetName=${encodeURIComponent(currentSheet)}&sectionIndex=${sectionIndex}&t=${new Date().getTime()}`, { cache: 'no-store' })
         .then(response => response.json())
         .then(res => {
           Swal.close();
